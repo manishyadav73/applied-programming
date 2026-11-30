@@ -6,8 +6,11 @@ class Solution {
         int m=n/2;
         for(int k:nums){
             map.put(k,map.getOrDefault(k,0)+1);
-            if(map.get(k)>m){
-                return k;
+            
+        }
+        for(int p:nums){
+            if(map.get(p)>m){
+                return p;
             }
         }
         return -1;
