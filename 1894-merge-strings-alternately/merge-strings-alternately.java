@@ -4,22 +4,22 @@ class Solution {
         int m=word2.length();
         int i=0;
         int j=0;
-        StringBuilder result=new StringBuilder();
+        String result="";
         while(i<n&&j<m){
-            result.append(word1.charAt(i));
-            result.append(word2.charAt(j));
+            result+=word1.charAt(i);
+            result+=word2.charAt(j);
             i++;
             j++;
         }
         while(i<n){
-            result.append(word1.charAt(i));
+           result+=word1.charAt(i);
             i++;
         }
          while(j<m){
-            result.append(word2.charAt(j));
+          result+=word2.charAt(j);
             j++;
         }
 
-        return result.toString();
+        return result;
     }
 }
