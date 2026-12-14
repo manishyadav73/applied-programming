@@ -1,11 +1,11 @@
-import java.util.HashSet;
 class Solution {
-    public boolean containsDuplicate(int[] arr) {
-        Set<Integer>st=new HashSet<>();
-        for(int n:arr){
-            if(st.contains(n))return true;
-            st.add(n);
+    public boolean containsDuplicate(int[] nums) {
+        int n=nums.length;
+        HashSet<Integer>set=new HashSet<>();
+        for(int num:nums){
+            set.add(num);
         }
+        if(set.size()<n)return true;
         return false;
     }
 }
