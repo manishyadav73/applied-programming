@@ -1,10 +1,10 @@
 class Solution {
     public void moveZeroes(int[] nums) {
-        int n=nums.length;
         int pos=0;
-        for(int i=0;i<n;i++){
-            if(nums[i]!=0){
-                nums[pos]=nums[i];
+        int n=nums.length;
+        for(int num:nums){
+            if(num!=0){
+                nums[pos]=num;
                 pos++;
             }
         }
