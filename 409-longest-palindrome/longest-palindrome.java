@@ -1,20 +1,35 @@
 class Solution {
     public int longestPalindrome(String s) {
-        int[] counts = new int[128];
-        for (char ch : s.toCharArray()) {
-            counts[ch]++;
+        String m=s;
+        HashSet<Character>set=new HashSet<>();
+        for(char ch:m.toCharArray()){
+            set.add(ch);
+
+        }
+        if(set.size()==1)return s.length();
+        HashMap<Character,Integer>map=new HashMap<>();
+        int res=0;
+        for(char ch:s.toCharArray()){
+            map.put(ch,map.getOrDefault(ch,0)+1);
+
         }
 
-        int res = 0;
-        boolean hasOdd = false;
-
-        for (int count : counts) {
-            res += (count / 2) * 2; // Adds the largest even part
-            if (count % 2 == 1) {
-                hasOdd = true;
+        int k=1;
+        for(int n:map.values()){
+            if(n>1){
+            if(n%2==0){
+                res+=n;
             }
-        }
+            else{
+                res+=(n-1);
+            }
+            }
+           if (n % 2 == 1 && k > 0) {
+    res += 1;
+    k--;
+}
 
-        return hasOdd ? res + 1 : res;
+        }
+        return res;
     }
 }
